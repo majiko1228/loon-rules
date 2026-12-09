@@ -43,10 +43,24 @@
   https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/apple.list
   ```
 
+### 4. 公司内网直连（Intranet）
+
+用于公司内网及内部服务域名直连（`bbroot.com`、`wondersgroup.com`、`kingtsoft.com` 等）。推荐策略设为 `DIRECT`，并放在 `[Remote Rule]` 顶部，避免落入漏网之鱼。
+
+- **Raw 链接**：
+  ```text
+  https://raw.githubusercontent.com/majiko1228/loon-rules/main/intranet.list
+  ```
+- **jsDelivr 加速链接（备用）**：
+  ```text
+  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/intranet.list
+  ```
+
 ## Loon 推荐配置片段
 
 ```ini
 [Remote Rule]
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/intranet.list, policy=DIRECT, tag=公司内网直连, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/apns.list, policy=美国手动策略, tag=Apple Push Notification Service, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/google-youtube.list, policy=美国手动策略, tag=Google & YouTube, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/apple.list, policy=DIRECT, tag=Apple, enabled=true

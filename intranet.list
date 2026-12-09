@@ -1,0 +1,12 @@
+# 公司内网 / 自定义直连域名
+# 建议放在 [Remote Rule] 顶部，策略设为 DIRECT
+# 注意：本文件仅存放域名规则，不放无 no-resolve 的 IP-CIDR，避免提前触发本地 DNS 解析
+
+# AI / Coder
+DOMAIN-SUFFIX,bbroot.com
+
+# WondersGroup
+DOMAIN-SUFFIX,wondersgroup.com
+
+# KingtSoft
+DOMAIN-SUFFIX,kingtsoft.com
