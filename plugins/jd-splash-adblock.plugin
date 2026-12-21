@@ -1,0 +1,23 @@
+#!name = 京东去开屏广告
+#!desc = 阻断京东 QUIC (UDP 443)，拦截开屏广告下发接口与曝光监测
+#!author = majiko1228
+#!homepage = https://github.com/majiko1228/loon-rules
+#!date = 2026-12-21
+
+[Rule]
+# 阻断京东 UDP 443 (QUIC)，强制降级走普通 HTTPS，否则 MitM 无法拦截
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,jd.com)),REJECT
+
+# 屏蔽京东纯广告投放与曝光监测域名（不影响正常购物与商品图片）
+DOMAIN,im-x.jd.com,REJECT
+DOMAIN,dsp-x.jd.com,REJECT
+DOMAIN,sh.jd.com,REJECT
+DOMAIN,xlog.jd.com,REJECT
+DOMAIN,janapi.jd.com,REJECT
+
+[Rewrite]
+# 精准拦截开屏广告下发接口，返回空 JSON（避免客户端反复重试）
+^https?:\/\/api\.m\.jd\.com\/client\.action\?.*functionId=(start|startAd|welcomeHome)(&|$) reject-dict
+
+[MitM]
+hostname = api.m.jd.com

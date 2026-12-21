@@ -56,6 +56,21 @@
   https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/intranet.list
   ```
 
+## 插件列表
+
+### 1. 京东去开屏广告
+
+阻断京东 QUIC（UDP 443）强制降级走 HTTPS，精准拦截开屏广告下发接口（`functionId=start` 等）并屏蔽纯广告曝光监测域名。**使用前需在 Loon 开启 MitM 并信任证书，开启插件后清理京东本地缓存（或卸载重装）以清除已预缓存的开屏图。**
+
+- **Raw 链接**：
+  ```text
+  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin
+  ```
+- **jsDelivr 加速链接（备用）**：
+  ```text
+  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/jd-splash-adblock.plugin
+  ```
+
 ## Loon 推荐配置片段
 
 ```ini
@@ -64,4 +79,7 @@ https://raw.githubusercontent.com/majiko1228/loon-rules/main/intranet.list, poli
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/apns.list, policy=美国手动策略, tag=Apple Push Notification Service, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/google-youtube.list, policy=美国手动策略, tag=Google & YouTube, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/apple.list, policy=DIRECT, tag=Apple, enabled=true
+
+[Plugin]
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin, enabled=true
 ```
