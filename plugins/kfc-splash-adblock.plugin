@@ -1,0 +1,22 @@
+#!name = 肯德基去开屏广告
+#!desc = 去除肯德基动态及静态CDN双通道开屏广告，并拦截广告追踪埋点
+#!author = Antigravity
+#!openUrl = https://www.kfc.com.cn
+#!homepage = https://github.com/majiko1228/loon-rules
+#!tag = 我的维护
+#!date = 2026-12-25
+
+[Rule]
+AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, kfc.com.cn)), REJECT
+DOMAIN, trackingprd.hwwt8.com, REJECT
+DOMAIN, adttrackingprd.hwwt8.com, REJECT
+DOMAIN-SUFFIX, kfc.com.cn, DIRECT
+
+[Rewrite]
+# 去除肯德基动态开屏广告（保留协议外层结构，精准移除 bootStrapAd）
+^https:\/\/dynamicad\.kfc\.com\.cn\/api\/app\/newad\/bootStrap response-body-json-del body.bootStrapAd
+# 去除肯德基静态 CDN 兜底开屏配置
+^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/bootStrap\/ reject-dict
+
+[MitM]
+hostname = dynamicad.kfc.com.cn, res.kfc.com.cn

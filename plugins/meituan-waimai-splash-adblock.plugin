@@ -1,0 +1,33 @@
+#!name = 美团外卖去开屏广告
+#!desc = 降级美团外卖Shark长连通道，并拦截开屏广告接口、首页推广弹窗、品牌CPT开屏素材及广告上报
+#!author = Antigravity
+#!openUrl = https://waimai.meituan.com
+#!homepage = https://github.com/majiko1228/loon-rules
+#!tag = 我的维护
+#!date = 2026-12-25
+
+[Rule]
+# 阻断美团外卖 Shark 私有长连、调度器及备用通道，使其降级回标准 HTTP/HTTPS
+DOMAIN, shark-wm.meituan.com, REJECT
+DOMAIN, shark-mt.meituan.com, REJECT
+DOMAIN, shark.dianping.com, REJECT
+URL-REGEX, ^https?:\/\/103\.37\.152\.\d+(?::\d+)?\/fetch, REJECT
+IP-CIDR, 202.90.108.60/32, REJECT, no-resolve
+IP-CIDR, 202.90.110.47/32, REJECT, no-resolve
+IP-CIDR, 202.90.108.13/32, REJECT, no-resolve
+IP-CIDR, 202.90.110.46/32, REJECT, no-resolve
+IP-CIDR, 101.50.8.36/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.27/32, REJECT, no-resolve
+# 拦截美团外卖广告上报与 QUIC
+DOMAIN, mads.meituan.com, REJECT
+AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, meituan.com)), REJECT
+
+[Rewrite]
+# 去除开屏广告接口与首页推广弹窗
+^https?:\/\/wmapi\.meituan\.com\/api\/v\d+\/(openscreen|startpicture) reject-dict
+^https?:\/\/wmapi\.meituan\.com\/api\/dsp\/getwindows reject-dict
+# 拦截品牌 CPT 全屏开屏素材预下载（防止走新长连偷偷缓存开屏图）
+^https?:\/\/img\.meituan\.net\/.*bizad_brandCpt_ reject
+
+[MitM]
+hostname = wmapi.meituan.com, img.meituan.net

@@ -84,6 +84,45 @@
   https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/xinyue-splash-adblock.plugin
   ```
 
+### 3. 肯德基去开屏广告
+
+去除肯德基动态及静态 CDN 双通道开屏广告（移除 `bootStrapAd` 字段并拦截静态兜底配置），阻断 QUIC 与广告追踪埋点，并将 `kfc.com.cn` 直连加速。**使用前需在 Loon 开启 MitM 并信任证书。**
+
+- **Raw 链接**：
+  ```text
+  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/kfc-splash-adblock.plugin
+  ```
+- **jsDelivr 加速链接（备用）**：
+  ```text
+  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/kfc-splash-adblock.plugin
+  ```
+
+### 4. 美团外卖去开屏广告
+
+阻断美团外卖 Shark 私有长连通道及 QUIC，使其降级回标准 HTTP/HTTPS，并拦截开屏广告接口、首页推广弹窗、品牌 CPT 开屏素材预下载及广告上报。**使用前需在 Loon 开启 MitM 并信任证书。**
+
+- **Raw 链接**：
+  ```text
+  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/meituan-waimai-splash-adblock.plugin
+  ```
+- **jsDelivr 加速链接（备用）**：
+  ```text
+  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/meituan-waimai-splash-adblock.plugin
+  ```
+
+### 5. Colg玩家社区去开屏广告
+
+阻断 Colg 玩家社区 QUIC 与统计埋点并直连加速，精准移除启动弹窗广告（`data.ext_info`）与开屏启动图（`data.startup`）。**使用前需在 Loon 开启 MitM 并信任证书。**
+
+- **Raw 链接**：
+  ```text
+  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/colg-splash-adblock.plugin
+  ```
+- **jsDelivr 加速链接（备用）**：
+  ```text
+  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/colg-splash-adblock.plugin
+  ```
+
 ## Loon 推荐配置片段
 
 ```ini
@@ -96,4 +135,7 @@ https://raw.githubusercontent.com/majiko1228/loon-rules/main/apple.list, policy=
 [Plugin]
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/xinyue-splash-adblock.plugin, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/kfc-splash-adblock.plugin, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/meituan-waimai-splash-adblock.plugin, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/colg-splash-adblock.plugin, enabled=true
 ```

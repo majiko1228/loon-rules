@@ -1,0 +1,20 @@
+#!name = Colg玩家社区去开屏广告
+#!desc = 去除Colg玩家社区开屏启动图、启动弹窗广告及统计埋点，并直连加速
+#!author = Antigravity
+#!openUrl = https://bbs.colg.cn
+#!homepage = https://github.com/majiko1228/loon-rules
+#!tag = 我的维护
+#!date = 2026-12-25
+
+[Rule]
+AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, colg.cn)), REJECT
+DOMAIN, matomo.colg.cn, REJECT
+DOMAIN, bbsdb.colg.cn, REJECT
+DOMAIN-SUFFIX, colg.cn, DIRECT
+
+[Rewrite]
+# 去除启动弹窗广告（data.ext_info）与开屏启动图（data.startup）
+^https:\/\/bbs\.colg\.cn\/api\/mobile\/index\.php\?.*module=ColgAppApi response-body-json-del data.ext_info data.startup
+
+[MitM]
+hostname = bbs.colg.cn
