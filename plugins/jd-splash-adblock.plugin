@@ -2,7 +2,7 @@
 #!desc = 阻断京东 QUIC (UDP 443)，拦截开屏广告下发接口与曝光监测
 #!author = majiko1228
 #!homepage = https://github.com/majiko1228/loon-rules
-#!icon = https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/icons/jd.png
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/120x120bb.png
 #!tag = 我的维护
 #!date = 2026-12-21
 
