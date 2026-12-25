@@ -71,6 +71,19 @@
   https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/jd-splash-adblock.plugin
   ```
 
+### 2. 心悦俱乐部去开屏广告
+
+阻断心悦俱乐部 QUIC 流量并屏蔽腾讯广告上报域名（`sdkreport.e.qq.com`），精准拦截开屏广告及预加载列表接口（`GetIndexPopFlash`）。**使用前需在 Loon 开启 MitM 并信任证书。**
+
+- **Raw 链接**：
+  ```text
+  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/xinyue-splash-adblock.plugin
+  ```
+- **jsDelivr 加速链接（备用）**：
+  ```text
+  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/xinyue-splash-adblock.plugin
+  ```
+
 ## Loon 推荐配置片段
 
 ```ini
@@ -82,4 +95,5 @@ https://raw.githubusercontent.com/majiko1228/loon-rules/main/apple.list, policy=
 
 [Plugin]
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/xinyue-splash-adblock.plugin, enabled=true
 ```

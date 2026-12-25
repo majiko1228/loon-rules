@@ -1,0 +1,18 @@
+#!name = 心悦俱乐部去开屏广告
+#!desc = 去除心悦俱乐部开屏广告及开屏预加载广告
+#!author = Antigravity
+#!openUrl = https://xinyue.qq.com
+#!homepage = https://github.com/majiko1228/loon-rules
+#!tag = 我的维护
+#!date = 2026-12-25
+
+[Rule]
+AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xinyue.qq.com)), REJECT
+DOMAIN, sdkreport.e.qq.com, REJECT
+
+[Rewrite]
+# 拦截心悦俱乐部开屏广告与预加载列表（Protobuf 空响应）
+^https:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/GetIndexPopFlash(\?.*)?$ reject-200
+
+[MitM]
+hostname = bgw.xinyue.qq.com
