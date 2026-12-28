@@ -1,0 +1,21 @@
+#!name=山姆会员商店 · 首页去弹窗
+#!desc=过滤山姆首页促销弹窗、会员升级推广和明确标为弹窗的广告位。保留开屏、首页横幅和商品推荐。
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/00/f4/e1/00f4e1e0-70f2-d3a1-33bd-e133fb35b52f/AppIcon-1x_U007emarketing-0-5-0-85-220-0.png/120x120bb.png
+#!openUrl=https://apps.apple.com/cn/app/id818237113
+#!homepage=https://github.com/majiko1228/loon-rules
+#!tag=我的维护
+#!date=2026-12-28
+#!system=ios
+
+[Rewrite]
+# 过滤带跳转的海报、纯图片弹窗和营销文案，保留订单、支付和安全等提醒。
+response if ${url} ~= /^https:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/sams-user\/window\/get\/?(?:\?|$)/i then response.json.jq("def text: if type == \"string\" then . else \"\" end; if type != \"object\" then . elif .success != true or (.data | type) != \"object\" then . else .data as $d | ([$d.popTitle, $d.popContent, $d.popButton] | map(text) | join(\" \")) as $msg | if ($d | has(\"showPopType\")) and ($msg | test(\"隐私|用户协议|安全验证|支付|配送|订单|退款|售后|召回|食品安全|系统维护|到期提醒|自动续费\") | not) and (((($d.imageUrl | text) != \"\") and ((($d.jumpLink | text) != \"\") or (($d.miniJumpLink | text) != \"\") or ($msg | test(\"^ *$\")))) or ($msg | test(\"优惠|促销|领券|活动|抽奖|满减|抢购|限时|福利|折扣|特惠|好礼|专享|立即领取\"))) then .data = null else . end end")
+
+# 关闭会员升级推广弹窗，不修改会员状态。
+response if ${url} ~= /^https:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/sams-user\/window\/getGoUpPlus\/?(?:\?|$)/i then response.json.jq("if type != \"object\" then . elif .success != true or (.data | type) != \"object\" then . elif .data.isShow == true then .data.isShow = false else . end")
+
+# 仅过滤标为弹窗的广告位，保留横幅、日历及其他活动入口。
+response if ${url} ~= /^https:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/channel\/portal\/AdgroupData\/queryAdgroup\/?(?:\?|$)/i then response.json.jq("if type != \"object\" then . elif .success != true or (.data | type) != \"object\" then . elif (.data.adgroupDataList | type) == \"array\" then .data.adgroupDataList |= map(select(([.adPosition?, .positionName?, .adGroupName?, .adgroupName?, .adType?, .showType?, .templateCode?, .placement?] | map(strings) | join(\" \") | test(\"弹窗|弹层|浮窗|pop[-_ ]?(up|window)|dialog|modal\"; \"i\")) | not)) else . end")
+
+[MitM]
+hostname = api-sams.walmartmobile.cn

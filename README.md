@@ -39,6 +39,7 @@ Google 与 YouTube 规则合并了自定义条目和 [blackmatrix7](https://gith
 | --- | --- | --- |
 | [京东去广告 v2](plugins/jd-splash-adblock.plugin) | 兼容京东 15.9.50+ 和旧协议，过滤开屏、首页、我的、订单与物流推广。自动加载[配套脚本](scripts/jd-remove-ads-v2.js)。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/jd-splash-adblock.plugin) |
 | [京东开屏补充](plugins/JD-Splash-Guard.lpx) | 清理开屏列表，拦截 1125×2436 竖版素材。可能影响同尺寸首页海报，已缓存图片仍可能显示。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Splash-Guard.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Splash-Guard.lpx) |
+| [山姆会员商店 · 首页去弹窗](plugins/SamClub-Home.lpx) | 过滤需手动关闭的促销海报、会员升级推广和带弹窗标识的广告位。保留开屏、首页横幅和商品推荐。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/SamClub-Home.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/SamClub-Home.lpx) |
 | [心悦俱乐部](plugins/xinyue-splash-adblock.plugin) | 拦截开屏、预加载列表和广告上报。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/xinyue-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/xinyue-splash-adblock.plugin) |
 | [肯德基](plugins/kfc-splash-adblock.plugin) | 拦截动态开屏和静态备用配置，直连 `kfc.com.cn`。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/kfc-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/kfc-splash-adblock.plugin) |
 | [美团外卖](plugins/meituan-waimai-splash-adblock.plugin) | 限制 Shark 长连接，拦截开屏预下载、首页弹窗和广告上报。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/meituan-waimai-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/meituan-waimai-splash-adblock.plugin) |
@@ -61,6 +62,7 @@ https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/google-youtub
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/apple.list, policy=DIRECT, tag=Apple, enabled=true
 
 [Plugin]
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/SamClub-Home.lpx, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Home-All.lpx, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Unicom-Pure.lpx, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Splash-Guard.lpx, enabled=true
