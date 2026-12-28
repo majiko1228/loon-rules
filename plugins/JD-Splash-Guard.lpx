@@ -1,6 +1,6 @@
 #!name=京东开屏补充
 #!desc=拦截京东 iPhone 客户端在 mobilecms 下载的 1125×2436 竖图，并移除 start 接口中的开屏图列表。可能影响同规格的首页活动海报。无法清除本地缓存。
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/120x120bb.png
 #!system=ios
 
 [Rule]

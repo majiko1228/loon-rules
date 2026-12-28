@@ -1,6 +1,6 @@
 #!name=京东精简 · 首页与我的
 #!desc=首页保留「首页」「秒送」和快捷入口，隐藏活动横幅、直播卡片和搜索热词。两页均移除双列推荐。「我的」保留 PLUS 会员入口、优惠券、京豆、更多、收藏和订单，隐藏会员推广图文、权益横幅、钱包和服务卡片。插件会限制京东直连，可能增加重试或影响商品评价加载。遇到异常请停用插件并重开京东。
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/120x120bb.png
 #!system=ios
 #!tag=去广告
 
