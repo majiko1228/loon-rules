@@ -1,25 +1,29 @@
-#!name = 京东去开屏广告
-#!desc = 阻断京东 QUIC (UDP 443)，拦截开屏广告下发接口与曝光监测
-#!author = majiko1228
+#!name = 京东去广告 v2
+#!desc = 适配京东 App 15.9.50+ 新协议（响应体 base64 化）的京东去广告插件，阻断 QUIC 与追踪埋点，移除开屏广告、首页/我的/订单/物流页推广楼层与弹窗，兼容新旧协议
+#!author = zbsdsb (基于 RuCu6/Maasea/kelee 原插件适配)
+#!openUrl = https://apps.apple.com/app/id414245413
 #!homepage = https://github.com/majiko1228/loon-rules
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/120x120bb.png
 #!tag = 我的维护
-#!date = 2026-12-21
+#!system = ios
+#!system_version = 15.0+
+#!loon_version = 3.2.4(787)
+#!date = 2026-12-28
 
 [Rule]
 # 阻断京东 UDP 443 (QUIC)，强制降级走普通 HTTPS，否则 MitM 无法拦截
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,jd.com)),REJECT
 
-# 屏蔽京东纯广告投放与曝光监测域名（不影响正常购物与商品图片）
+# 屏蔽京东纯广告投放、诊断与曝光监测域名（不影响正常购物与商品图片）
+URL-REGEX, "^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
 DOMAIN,im-x.jd.com,REJECT
 DOMAIN,dsp-x.jd.com,REJECT
 DOMAIN,sh.jd.com,REJECT
 DOMAIN,xlog.jd.com,REJECT
 DOMAIN,janapi.jd.com,REJECT
 
-[Rewrite]
-# 精准拦截开屏广告下发接口，返回空 JSON（避免客户端反复重试）
-^https?:\/\/api\.m\.jd\.com\/client\.action\?.*functionId=(start|startAd|welcomeHome)(&|$) reject-dict
+[Script]
+http-response ^https:\/\/api\.m\.jd\.com\/client\.action script-path=https://cdn.jsdelivr.net/gh/majiko1228/loon-rules/scripts/jd-remove-ads-v2.js, requires-body=true, tag=京东去广告v2
 
 [MitM]
 hostname = api.m.jd.com
