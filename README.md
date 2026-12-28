@@ -123,6 +123,34 @@
   https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/colg-splash-adblock.plugin
   ```
 
+### 6. 京东精简 · 首页与我的
+
+首页保留「首页」「秒送」与快捷入口，隐藏活动横幅、直播卡片和搜索热词。「我的」保留 PLUS 会员入口、优惠券、京豆、更多、收藏与订单，隐藏会员推广、钱包和服务卡片。两页均隐藏双列推荐。
+
+插件内置直连限制和 JSON 重写，无需单独安装脚本。请在 Loon 开启重写和 MitM，并信任证书。若商品评价无法加载或网络重试过多，请停用本插件后重开京东。
+
+[Raw 订阅](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Home-All.lpx) · [jsDelivr 备用](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Home-All.lpx)
+
+### 7. 京东开屏补充
+
+拦截京东 iPhone 客户端下载的 1125×2436 竖版促销素材，清理开屏接口的图片列表。可能同时隐藏相同规格的首页活动海报。已缓存的素材仍可能显示。
+
+[Raw 订阅](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Splash-Guard.lpx) · [jsDelivr 备用](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Splash-Guard.lpx)
+
+### 8. 中国联通 · 界面精简
+
+精简开屏、首页、服务页和「我的」，默认保留流量余量提醒。支持手动签到和客服入口，不采集签到凭证。可在「我的 → 净化设置」调整选项，应用内保存的设置优先。使用前请在 Loon 开启脚本、重写和 MitM，并信任证书。
+
+改编自 [Tag36 的 Surge 模块](https://github.com/Tag36/Surge/blob/main/unicom.sgmodule)，使用[固定版本的净化脚本](https://github.com/Tag36/Surge/blob/bbc20a457614aede09d283ae4569fd12eaafde83/unicom-ad-clean.js)。
+
+[Raw 订阅](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Unicom-Pure.lpx) · [jsDelivr 备用](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/Unicom-Pure.lpx)
+
+### 旧版归档
+
+[京东首页直连限制](plugins/legacy/JD-Home-Route.lpx) 与 [JD-Home-Lite.js](scripts/legacy/JD-Home-Lite.js) 是旧版配套文件。新安装请使用第 6 项一体版，避免同时启用两套规则。
+
+**从本地版迁移**时，先停用同名本地插件，再将一个订阅链接添加到 Loon。Raw 和 jsDelivr 任选其一即可。
+
 ## Loon 推荐配置片段
 
 ```ini
@@ -133,6 +161,9 @@ https://raw.githubusercontent.com/majiko1228/loon-rules/main/google-youtube.list
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/apple.list, policy=DIRECT, tag=Apple, enabled=true
 
 [Plugin]
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Home-All.lpx, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Unicom-Pure.lpx, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Splash-Guard.lpx, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/xinyue-splash-adblock.plugin, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/kfc-splash-adblock.plugin, enabled=true

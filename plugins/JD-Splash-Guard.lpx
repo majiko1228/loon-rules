@@ -1,0 +1,15 @@
+#!name=京东开屏补充
+#!desc=拦截京东 iPhone 客户端在 mobilecms 下载的 1125×2436 竖图，并移除 start 接口中的开屏图列表。可能影响同规格的首页活动海报。无法清除本地缓存。
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!system=ios
+
+[Rule]
+# 抓包样本的客户端为 JD4iPhone，商品推荐图使用不同尺寸和客户端标识。
+AND, ((URL-REGEX, "^https:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/[^?]+\.(jpg|jpeg|png|webp|avif)(\?|$)"), (USER-AGENT, "JD4iPhone/*")), REJECT
+
+[Rewrite]
+# 只处理 URL 中明确标为 start 的响应，保留启动参数和其他 API 内容。
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&]*&)*functionId=start(?:&|$)/i then response.json.delete(["images", "data.images"])
+
+[MitM]
+hostname = m.360buyimg.com, api.m.jd.com
