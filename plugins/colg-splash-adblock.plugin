@@ -1,11 +1,11 @@
 #!name = Colg玩家社区去开屏广告
-#!desc = 去除Colg玩家社区开屏启动图、启动弹窗广告及统计埋点，并直连加速
+#!desc = 去除Colg玩家社区开屏启动图、启动弹窗广告、未成年人模式弹窗及统计埋点，并直连加速
 #!author = Antigravity
 #!openUrl = https://bbs.colg.cn
 #!homepage = https://github.com/majiko1228/loon-rules
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/31/de/9d31de22-1157-2e9b-e7c3-954a27a0fef4/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/120x120bb.png
 #!tag = 我的维护
-#!date = 2026-12-25
+#!date = 2026-12-28
 
 [Rule]
 AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, colg.cn)), REJECT
@@ -16,6 +16,8 @@ DOMAIN-SUFFIX, colg.cn, DIRECT
 [Rewrite]
 # 去除启动弹窗广告（data.ext_info）与开屏启动图（data.startup）
 ^https:\/\/bbs\.colg\.cn\/api\/mobile\/index\.php\?.*module=ColgAppApi response-body-json-del data.ext_info data.startup
+# 关闭未成年人模式弹窗（getMinorMode 返回的 data.enabled / data.is_forbidden_period）
+^https:\/\/bbs\.colg\.cn\/api\/mobile\/index\.php\?.*module=ColgAppApi response-body-json-jq 'if (.data | type == "object") and (.data | has("forbidden_period")) then .data.enabled = "0" | .data.is_forbidden_period = "0" else . end'
 
 [MitM]
 hostname = bbs.colg.cn

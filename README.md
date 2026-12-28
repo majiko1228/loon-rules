@@ -112,7 +112,7 @@
 
 ### 5. Colg玩家社区去开屏广告
 
-阻断 Colg 玩家社区 QUIC 与统计埋点并直连加速，精准移除启动弹窗广告（`data.ext_info`）与开屏启动图（`data.startup`）。**使用前需在 Loon 开启 MitM 并信任证书。**
+阻断 Colg 玩家社区 QUIC 与统计埋点并直连加速，精准移除启动弹窗广告（`data.ext_info`）、开屏启动图（`data.startup`）并关闭未成年人模式弹窗。**使用前需在 Loon 开启 MitM 并信任证书。**
 
 - **Raw 链接**：
   ```text
