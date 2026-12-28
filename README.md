@@ -1,164 +1,64 @@
-# Loon 自定义分流规则
+# Loon 分流规则与插件
 
-自用 Loon 远程分流规则仓库。
+[分流规则](rules/) · [应用插件](plugins/) · [配套脚本](scripts/) · [图标](icons/) · [旧版归档](archive/)
 
-## 规则列表
+复制表格中的 **Raw** 链接到 Loon，下载超时时可改用 **jsDelivr**。同一项只订阅一个地址。
 
-### 1. Apple Push (APNs)
+> **旧订阅迁移**　4 个 `.list` 文件已从根目录移到 `rules/`。例如把 `main/apns.list` 改为 `main/rules/apns.list`。使用 jsDelivr 时同样在文件名前加 `rules/`。现用插件和脚本地址不变。
 
-用于控制 iPhone 苹果推送服务（APNs）分流，解决 Telegram 等海外应用后台不推送的问题。**请务必放在 `apple.list` 上方**。
+## 分流规则
 
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/apns.list
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/apns.list
-  ```
+按下表顺序放入「远程规则」。若另有 Apple Intelligence 规则 `AI.lsr`，请与 APNs 一样排在 Apple 之前。
 
-### 2. Google & YouTube（合并去重版）
+| 规则 | 用途 | 建议策略 | 订阅 |
+| --- | --- | --- | --- |
+| [公司内网](rules/intranet.list) | 内部服务域名，放在最前 | DIRECT | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/intranet.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/rules/intranet.list) |
+| [Apple 推送](rules/apns.list) | APNs 通知，优先于 Apple 通用规则 | 推送策略组 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/apns.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/rules/apns.list) |
+| [Google 与 YouTube](rules/google-youtube.list) | 包括 Gemini、Antigravity 和 ChatGPT | 代理策略组 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/google-youtube.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/rules/google-youtube.list) |
+| [Apple](rules/apple.list) | Apple ID、App Store、iCloud、系统更新及官方 IP 段 | DIRECT | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/apple.list) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/rules/apple.list) |
 
-合并本地自定义 Google / Gemini / YouTube / Antigravity / ChatGPT 规则与 `blackmatrix7` 的 `Google.list`、`YouTube.list`，共 892 条去重规则。
+Google 与 YouTube 规则合并了自定义条目和 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script) 的 `Google.list`、`YouTube.list`，已去重。
 
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/google-youtube.list
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/google-youtube.list
-  ```
+## 应用插件
 
-### 3. Apple（App Store / Apple ID / iCloud / 基础服务）
+在 Loon 开启重写和 MitM，安装并信任证书。使用脚本的插件还需开启脚本功能。若从本地版切换到订阅版，请先停用同名本地插件。更新后从后台划掉对应 App 再打开。
 
-覆盖 Apple ID、App Store、系统更新、iCloud 及苹果官方 IP 段。推荐策略设为 `DIRECT`（直连国内 CDN），并将 `apns.list` 和 `AI.lsr` 排在此规则上方。
+### 界面精简
 
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/apple.list
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/apple.list
-  ```
+| 插件 | 保留与隐藏的内容 | 订阅 |
+| --- | --- | --- |
+| [京东 · 首页与我的](plugins/JD-Home-All.lpx) | 首页保留「首页」「秒送」和快捷入口，隐藏横幅、直播及热词。「我的」保留 PLUS 入口、优惠券、京豆、更多、收藏和订单，隐藏会员推广、钱包及服务卡片。两页均隐藏双列推荐。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Home-All.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Home-All.lpx) |
+| [中国联通](plugins/Unicom-Pure.lpx) | 精简开屏、首页、服务页和「我的」。默认保留余量提醒、手动签到和客服入口，不采集签到凭证。在「我的 → 净化设置」保存的选项优先。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Unicom-Pure.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/Unicom-Pure.lpx) |
 
-### 4. 公司内网直连（Intranet）
+- **京东**已内置直连限制和 JSON 重写，无需另装脚本。若商品评价无法加载或出现频繁重试，请停用此插件后重开京东。
+- **中国联通**改编自 [Tag36 的 Surge 模块](https://github.com/Tag36/Surge/blob/main/unicom.sgmodule)，使用[固定版本的净化脚本](https://github.com/Tag36/Surge/blob/bbc20a457614aede09d283ae4569fd12eaafde83/unicom-ad-clean.js)。
 
-用于公司内网及内部服务域名直连（`bbroot.com`、`wondersgroup.com`、`kingtsoft.com` 等）。推荐策略设为 `DIRECT`，并放在 `[Remote Rule]` 顶部，避免落入漏网之鱼。
+### 开屏与推广拦截
 
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/intranet.list
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/intranet.list
-  ```
+| 插件 | 作用 | 订阅 |
+| --- | --- | --- |
+| [京东去广告 v2](plugins/jd-splash-adblock.plugin) | 兼容京东 15.9.50+ 和旧协议，过滤开屏、首页、我的、订单与物流推广。自动加载[配套脚本](scripts/jd-remove-ads-v2.js)。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/jd-splash-adblock.plugin) |
+| [京东开屏补充](plugins/JD-Splash-Guard.lpx) | 清理开屏列表，拦截 1125×2436 竖版素材。可能影响同尺寸首页海报，已缓存图片仍可能显示。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Splash-Guard.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Splash-Guard.lpx) |
+| [心悦俱乐部](plugins/xinyue-splash-adblock.plugin) | 拦截开屏、预加载列表和广告上报。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/xinyue-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/xinyue-splash-adblock.plugin) |
+| [肯德基](plugins/kfc-splash-adblock.plugin) | 拦截动态开屏和静态备用配置，直连 `kfc.com.cn`。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/kfc-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/kfc-splash-adblock.plugin) |
+| [美团外卖](plugins/meituan-waimai-splash-adblock.plugin) | 限制 Shark 长连接，拦截开屏预下载、首页弹窗和广告上报。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/meituan-waimai-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/meituan-waimai-splash-adblock.plugin) |
+| [Colg 玩家社区](plugins/colg-splash-adblock.plugin) | 移除启动图、广告弹窗、未成年人模式弹窗和统计上报。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/colg-splash-adblock.plugin) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/colg-splash-adblock.plugin) |
 
-## 插件列表
+京东去广告 v2 建议停用旧版可莉 `JD_remove_ads.lpx` 后再启用。若偶尔仍出现开屏广告，可加装「京东开屏补充」。
 
-### 1. 京东去广告 v2
+## 配置示例
 
-适配京东 App 15.9.50+ 新协议（响应体 base64 化）并兼容旧协议，阻断京东 QUIC（UDP 443）与广告追踪/诊断域名，通过脚本清洗开屏广告、首页/我的/订单/物流页推广楼层与弹窗。**使用前需在 Loon 开启 MitM 并信任证书，建议停用旧版可莉 `JD_remove_ads.lpx` 避免冲突，更新后彻底杀掉京东 App 重启生效。**
+<details>
+<summary>展开 Loon 的远程规则和插件配置</summary>
 
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/jd-splash-adblock.plugin
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/jd-splash-adblock.plugin
-  ```
-
-### 2. 心悦俱乐部去开屏广告
-
-阻断心悦俱乐部 QUIC 流量并屏蔽腾讯广告上报域名（`sdkreport.e.qq.com`），精准拦截开屏广告及预加载列表接口（`GetIndexPopFlash`）。**使用前需在 Loon 开启 MitM 并信任证书。**
-
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/xinyue-splash-adblock.plugin
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/xinyue-splash-adblock.plugin
-  ```
-
-### 3. 肯德基去开屏广告
-
-去除肯德基动态及静态 CDN 双通道开屏广告（移除 `bootStrapAd` 字段并拦截静态兜底配置），阻断 QUIC 与广告追踪埋点，并将 `kfc.com.cn` 直连加速。**使用前需在 Loon 开启 MitM 并信任证书。**
-
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/kfc-splash-adblock.plugin
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/kfc-splash-adblock.plugin
-  ```
-
-### 4. 美团外卖去开屏广告
-
-阻断美团外卖 Shark 私有长连通道及 QUIC，使其降级回标准 HTTP/HTTPS，并拦截开屏广告接口、首页推广弹窗、品牌 CPT 开屏素材预下载及广告上报。**使用前需在 Loon 开启 MitM 并信任证书。**
-
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/meituan-waimai-splash-adblock.plugin
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/meituan-waimai-splash-adblock.plugin
-  ```
-
-### 5. Colg玩家社区去开屏广告
-
-阻断 Colg 玩家社区 QUIC 与统计埋点并直连加速，精准移除启动弹窗广告（`data.ext_info`）、开屏启动图（`data.startup`）并关闭未成年人模式弹窗。**使用前需在 Loon 开启 MitM 并信任证书。**
-
-- **Raw 链接**：
-  ```text
-  https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/colg-splash-adblock.plugin
-  ```
-- **jsDelivr 加速链接（备用）**：
-  ```text
-  https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/colg-splash-adblock.plugin
-  ```
-
-### 6. 京东精简 · 首页与我的
-
-首页保留「首页」「秒送」与快捷入口，隐藏活动横幅、直播卡片和搜索热词。「我的」保留 PLUS 会员入口、优惠券、京豆、更多、收藏与订单，隐藏会员推广、钱包和服务卡片。两页均隐藏双列推荐。
-
-插件内置直连限制和 JSON 重写，无需单独安装脚本。请在 Loon 开启重写和 MitM，并信任证书。若商品评价无法加载或网络重试过多，请停用本插件后重开京东。
-
-[Raw 订阅](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Home-All.lpx) · [jsDelivr 备用](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Home-All.lpx)
-
-### 7. 京东开屏补充
-
-拦截京东 iPhone 客户端下载的 1125×2436 竖版促销素材，清理开屏接口的图片列表。可能同时隐藏相同规格的首页活动海报。已缓存的素材仍可能显示。
-
-[Raw 订阅](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Splash-Guard.lpx) · [jsDelivr 备用](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Splash-Guard.lpx)
-
-### 8. 中国联通 · 界面精简
-
-精简开屏、首页、服务页和「我的」，默认保留流量余量提醒。支持手动签到和客服入口，不采集签到凭证。可在「我的 → 净化设置」调整选项，应用内保存的设置优先。使用前请在 Loon 开启脚本、重写和 MitM，并信任证书。
-
-改编自 [Tag36 的 Surge 模块](https://github.com/Tag36/Surge/blob/main/unicom.sgmodule)，使用[固定版本的净化脚本](https://github.com/Tag36/Surge/blob/bbc20a457614aede09d283ae4569fd12eaafde83/unicom-ad-clean.js)。
-
-[Raw 订阅](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Unicom-Pure.lpx) · [jsDelivr 备用](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/Unicom-Pure.lpx)
-
-### 旧版归档
-
-[京东首页直连限制](plugins/legacy/JD-Home-Route.lpx) 与 [JD-Home-Lite.js](scripts/legacy/JD-Home-Lite.js) 是旧版配套文件。新安装请使用第 6 项一体版，避免同时启用两套规则。
-
-**从本地版迁移**时，先停用同名本地插件，再将一个订阅链接添加到 Loon。Raw 和 jsDelivr 任选其一即可。
-
-## Loon 推荐配置片段
+只复制需要的条目到已有配置段中，并把「美国手动策略」替换为自己的策略组。已有订阅请直接修改地址，避免重复添加。
 
 ```ini
 [Remote Rule]
-https://raw.githubusercontent.com/majiko1228/loon-rules/main/intranet.list, policy=DIRECT, tag=公司内网直连, enabled=true
-https://raw.githubusercontent.com/majiko1228/loon-rules/main/apns.list, policy=美国手动策略, tag=Apple Push Notification Service, enabled=true
-https://raw.githubusercontent.com/majiko1228/loon-rules/main/google-youtube.list, policy=美国手动策略, tag=Google & YouTube, enabled=true
-https://raw.githubusercontent.com/majiko1228/loon-rules/main/apple.list, policy=DIRECT, tag=Apple, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/intranet.list, policy=DIRECT, tag=公司内网直连, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/apns.list, policy=美国手动策略, tag=Apple Push Notification Service, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/google-youtube.list, policy=美国手动策略, tag=Google & YouTube, enabled=true
+https://raw.githubusercontent.com/majiko1228/loon-rules/main/rules/apple.list, policy=DIRECT, tag=Apple, enabled=true
 
 [Plugin]
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Home-All.lpx, enabled=true
@@ -170,3 +70,9 @@ https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/kfc-splash-
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/meituan-waimai-splash-adblock.plugin, enabled=true
 https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/colg-splash-adblock.plugin, enabled=true
 ```
+
+</details>
+
+## 旧版归档
+
+[京东首页直连限制](archive/jd/JD-Home-Route.lpx) 和 [JD-Home-Lite.js](archive/jd/JD-Home-Lite.js) 是旧版配套文件。新安装请使用[京东 · 首页与我的](plugins/JD-Home-All.lpx)，避免同时启用两套规则。
