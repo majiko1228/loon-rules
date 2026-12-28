@@ -28,7 +28,7 @@ Google 与 YouTube 规则合并了自定义条目和 [blackmatrix7](https://gith
 | 插件 | 保留与隐藏的内容 | 订阅 |
 | --- | --- | --- |
 | [京东 · 首页与我的](plugins/JD-Home-All.lpx) | 首页保留「首页」「秒送」和快捷入口，隐藏横幅、直播及热词。「我的」保留 PLUS 入口、优惠券、京豆、更多、收藏和订单，隐藏会员推广、钱包及服务卡片。两页均隐藏双列推荐。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/JD-Home-All.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/JD-Home-All.lpx) |
-| [淘宝 · 首页（测试版）](plugins/Taobao-Home.lpx) | 目标是只保留「推荐」「闪购」、搜索和快捷入口，移除三栏活动、促销横幅与双列推荐。底部导航和「我的淘宝」保持原样。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Taobao-Home.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/Taobao-Home.lpx) |
+| [淘宝 · 首页（测试版）](plugins/Taobao-Home.lpx) | 顶部按「闪购」「推荐」排列，默认选中第二项「推荐」，让搜索栏下的快捷入口在首次打开时正常显示。移除三栏活动、促销横幅与双列推荐。底部导航和「我的淘宝」保持原样。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Taobao-Home.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/Taobao-Home.lpx) |
 | [中国联通](plugins/Unicom-Pure.lpx) | 精简开屏、首页、服务页和「我的」。默认保留余量提醒、手动签到和客服入口，不采集签到凭证。在「我的 → 净化设置」保存的选项优先。 | [Raw](https://raw.githubusercontent.com/majiko1228/loon-rules/main/plugins/Unicom-Pure.lpx) · [jsDelivr](https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/plugins/Unicom-Pure.lpx) |
 
 - **京东**已内置直连限制和 JSON 重写，无需另装脚本。若商品评价无法加载或出现频繁重试，请停用此插件后重开京东。
