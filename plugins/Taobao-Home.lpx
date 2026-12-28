@@ -1,0 +1,20 @@
+#!name=淘宝精简 · 首页
+#!desc=首页保留推荐、闪购、搜索和快捷入口，隐藏三栏活动、促销横幅和双列推荐。限制淘宝首页网关的专用连接，可能增加重试。如加载异常请停用后重开淘宝。
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/3a/7e/ad3a7ee2-b3c3-b25a-d3fa-4e7a38bfacea/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/120x120bb.png
+#!openUrl=https://apps.apple.com/cn/app/id387682726
+#!homepage=https://github.com/majiko1228/loon-rules
+#!tag=我的维护
+#!system=ios
+#!date=2026-12-28
+
+[Rule]
+# 仅让首页网关的专用连接回落到可重写的 HTTPS。
+AND, ((PROTOCOL, QUIC), (DOMAIN, guide-acs.m.taobao.com), (DEST-PORT, 443)), REJECT
+AND, ((PROTOCOL, TCP), (DOMAIN, guide-acs.m.taobao.com), (DEST-PORT, 443)), REJECT-NO-DROP
+
+[Rewrite]
+# 保留原始标签参数，将推荐和闪购按顺序重排。推荐流标为末页。
+response if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.newface\.awesome\.newget\/[0-9.]+\/?(?:\?|$)/i then response.json.jq("def tabs: . as $old | if type == \"array\" or type == \"object\" then [ .[] | objects ] as $all | ([$all[] | select(.text == \"推荐\")][0]) as $r | ([$all[] | select(.text == \"闪购\" or .text == \"闪购外卖\" or .text == \"淘宝闪购\")][0]) as $s | if $r == null or $s == null then $old elif type == \"array\" then [$r,$s] elif (keys | all(test(\"^[0-9]+$\"))) then {\"0\":$r,\"1\":$s} else $old end else . end; def main: if (.sections | type) == \"array\" then .sections |= map(if .sectionBizCode? == \"categoryTab\" and (.content.tabs? | type) != \"null\" then .content.tabs |= tabs else . end) else . end; def unwanted: (.sectionBizCode? // \"\") | if type == \"string\" then test(\"^(recommend_gongge_|recommend_zhengshi_|home_[0-9]+_guess_|mainAndSubSeparator$)\") else false end; def strip: if type==\"array\" then map(select(unwanted | not)) else . end; def markEnd: if type==\"string\" then \"true\" elif type==\"boolean\" then true elif type==\"number\" then 1 else . end; def slimCards: if (.sections | type) == \"array\" then .sections |= strip | if (.pageParams | type) == \"object\" and (.pageParams | has(\"isLastPage\")) then .pageParams.isLastPage |= markEnd else . end | if (.ext.homePageScrollPosition.positions? | type) == \"array\" then .ext.homePageScrollPosition.positions |= strip else . end else . end; if type != \"object\" then . elif (.data | type) != \"object\" then . elif (.data.containers? | type) == \"object\" then .data.containers |= (if (.newface_home_main.base? | type) == \"object\" then .newface_home_main.base |= main else . end | if (.newface_home_sub.base? | type) == \"object\" then .newface_home_sub.base |= slimCards else . end) else . end")
+
+[MitM]
+hostname = guide-acs.m.taobao.com
