@@ -1,20 +1,42 @@
-#!name=淘宝精简 · 首页
-#!desc=首页保留推荐、闪购、搜索和快捷入口，隐藏三栏活动、促销横幅和双列推荐。限制淘宝首页网关的专用连接，可能增加重试。如加载异常请停用后重开淘宝。
+#!name=淘宝精简 · 首页与我的
+#!desc=首页保留推荐、闪购、搜索和快捷入口，清除推荐与闪购搜索框轮播词，隐藏首页三栏活动、促销横幅与双列推荐；闪购隐藏超抢手、盒马、悬浮免单、领红包条及商户流横幅广告；我的淘宝隐藏订单下方领券红包条和双列推荐。限制淘宝相关网关专用连接，如加载异常请停用后重开淘宝。
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/3a/7e/ad3a7ee2-b3c3-b25a-d3fa-4e7a38bfacea/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/120x120bb.png
 #!openUrl=https://apps.apple.com/cn/app/id387682726
 #!homepage=https://github.com/majiko1228/loon-rules
 #!tag=我的维护
 #!system=ios
-#!date=2026-12-28
+#!date=2026-12-29
 
 [Rule]
-# 仅让首页网关的专用连接回落到可重写的 HTTPS。
+# 屏蔽 AMDC 直连 IP 调度，避免网关回落到无法解密的私有连接。
+URL-REGEX, ^http:\/\/[^\/]+\/amdc\/mobileDispatch, REJECT
+
+# 仅让首页、闪购与我的淘宝网关的专用连接回落到可重写的 HTTPS。
 AND, ((PROTOCOL, QUIC), (DOMAIN, guide-acs.m.taobao.com), (DEST-PORT, 443)), REJECT
 AND, ((PROTOCOL, TCP), (DOMAIN, guide-acs.m.taobao.com), (DEST-PORT, 443)), REJECT-NO-DROP
+AND, ((PROTOCOL, QUIC), (DOMAIN, trade-acs.m.taobao.com), (DEST-PORT, 443)), REJECT
+AND, ((PROTOCOL, TCP), (DOMAIN, trade-acs.m.taobao.com), (DEST-PORT, 443)), REJECT-NO-DROP
+AND, ((PROTOCOL, QUIC), (DOMAIN, waimai-guide.ele.me), (DEST-PORT, 443)), REJECT
+AND, ((PROTOCOL, TCP), (DOMAIN, waimai-guide.ele.me), (DEST-PORT, 443)), REJECT-NO-DROP
+AND, ((PROTOCOL, QUIC), (IP-CIDR, 106.11.226.0/24, no-resolve), (DEST-PORT, 443)), REJECT
+AND, ((PROTOCOL, TCP), (IP-CIDR, 106.11.226.0/24, no-resolve), (DEST-PORT, 443)), REJECT-NO-DROP
+AND, ((PROTOCOL, QUIC), (IP-CIDR, 203.119.238.0/24, no-resolve), (DEST-PORT, 443)), REJECT
+AND, ((PROTOCOL, TCP), (IP-CIDR, 203.119.238.0/24, no-resolve), (DEST-PORT, 443)), REJECT-NO-DROP
+AND, ((PROTOCOL, QUIC), (IP-CIDR, 203.119.204.0/24, no-resolve), (DEST-PORT, 443)), REJECT
+AND, ((PROTOCOL, TCP), (IP-CIDR, 203.119.204.0/24, no-resolve), (DEST-PORT, 443)), REJECT-NO-DROP
+AND, ((PROTOCOL, QUIC), (IP-CIDR, 203.119.213.0/24, no-resolve), (DEST-PORT, 443)), REJECT
+AND, ((PROTOCOL, TCP), (IP-CIDR, 203.119.213.0/24, no-resolve), (DEST-PORT, 443)), REJECT-NO-DROP
 
 [Rewrite]
-# 保留推荐的默认选中状态及第二个位置，用闪购替换关注。保留快捷入口、主副区分隔模块及其滚动定位，推荐流标为末页。
-response if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.newface\.awesome\.newget\/[0-9.]+\/?(?:\?|$)/i then response.json.jq("def tabs: . as $old | if type == \"array\" or type == \"object\" then [ .[] | objects ] as $all | ([$all[] | select(.text == \"推荐\")][0]) as $r | ([$all[] | select(.text == \"闪购\" or .text == \"闪购外卖\" or .text == \"淘宝闪购\")][0]) as $s | if $r == null or $s == null then $old elif type == \"array\" then [$s,$r] elif (keys | all(test(\"^[0-9]+$\"))) then {\"0\":$s,\"1\":$r} else $old end else . end; def main: if (.sections | type) == \"array\" then .sections |= map(if .sectionBizCode? == \"categoryTab\" and (.content.tabs? | type) != \"null\" then .content.tabs |= tabs else . end) else . end; def unwanted: (.sectionBizCode? // \"\") | if type == \"string\" then test(\"^(recommend_gongge_|recommend_zhengshi_|home_[0-9]+_guess_)\") else false end; def strip: if type==\"array\" then map(select(unwanted | not)) else . end; def markEnd: if type==\"string\" then \"true\" elif type==\"boolean\" then true elif type==\"number\" then 1 else . end; def slimCards: if (.sections | type) == \"array\" then .sections |= strip | if (.pageParams | type) == \"object\" and (.pageParams | has(\"isLastPage\")) then .pageParams.isLastPage |= markEnd else . end | if (.ext.homePageScrollPosition.positions? | type) == \"array\" then .ext.homePageScrollPosition.positions |= strip else . end else . end; if type != \"object\" then . elif (.data | type) != \"object\" then . elif (.data.containers? | type) == \"object\" then .data.containers |= (if (.newface_home_main.base? | type) == \"object\" then .newface_home_main.base |= main else . end | if (.newface_home_sub.base? | type) == \"object\" then .newface_home_sub.base |= slimCards else . end) else . end")
+# 推荐页：保留推荐默认选中及第二位、闪购替换关注；清空搜索框轮播词；移除三栏活动、促销横幅与双列推荐。
+response if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.newface\.awesome\.newget\/[0-9.]+\/?(?:\?|$)/i then response.json.jq("def tabs: . as $old | if type == \"array\" or type == \"object\" then [ .[] | objects ] as $all | ([$all[] | select(.text == \"推荐\")][0]) as $r | ([$all[] | select(.text == \"闪购\" or .text == \"闪购外卖\" or .text == \"淘宝闪购\")][0]) as $s | if $r == null or $s == null then $old elif type == \"array\" then [$s,$r] elif (keys | all(test(\"^[0-9]+$\"))) then {\"0\":$s,\"1\":$r} else $old end else . end; def cleanSearchText: if type == \"object\" then (.[\"0\"]? // (to_entries | sort_by(.key) | .[0].value?)) as $first | if ($first | type) == \"object\" then {\"0\": {\"displayText\": \"\", \"searchTextNumber\": \"0\", \"searchTextConfig\": \"{\\\"displayText\\\":\\\"\\\",\\\"searchText\\\":\\\"\\\",\\\"searchparams\\\":[],\\\"iconHeight\\\":\\\"\\\",\\\"iconWidth\\\":\\\"\\\",\\\"iconName\\\":\\\"\\\",\\\"darkIconUrl\\\":\\\"\\\",\\\"iconUrl\\\":\\\"\\\"}\", \"searchBoxUrl\": ($first.searchBoxUrl? // \"https://s.m.taobao.com/h5entry\"), \"searchButtonUrl\": ($first.searchBoxUrl? // \"https://s.m.taobao.com/h5entry\"), \"itemBizCode\": ($first.itemBizCode? // \"mst_roll_0\")}} else {} end elif type == \"array\" then [] else . end; def main: if (.sections | type) == \"array\" then .sections |= map(if .sectionBizCode? == \"categoryTab\" and (.content.tabs? | type) != \"null\" then .content.tabs |= tabs elif .sectionBizCode? == \"DXSearchBar\" and (.content.searchText? | type) != \"null\" then .content.searchText |= cleanSearchText else . end) else . end; def unwanted: (.sectionBizCode? // \"\") | if type == \"string\" then test(\"^(recommend_gongge_|recommend_zhengshi_|home_[0-9]+_guess_)\") else false end; def strip: if type==\"array\" then map(select(unwanted | not)) else . end; def markEnd: if type==\"string\" then \"true\" elif type==\"boolean\" then true elif type==\"number\" then 1 else . end; def slimCards: if (.sections | type) == \"array\" then .sections |= strip | if (.pageParams | type) == \"object\" and (.pageParams | has(\"isLastPage\")) then .pageParams.isLastPage |= markEnd else . end | if (.ext.homePageScrollPosition.positions? | type) == \"array\" then .ext.homePageScrollPosition.positions |= strip else . end else . end; if type != \"object\" then . elif (.data | type) != \"object\" then . elif (.data.containers? | type) == \"object\" then .data.containers |= (if (.newface_home_main.base? | type) == \"object\" then .newface_home_main.base |= main else . end | if (.newface_home_sub.base? | type) == \"object\" then .newface_home_sub.base |= slimCards else . end) else . end")
+
+# 闪购页：移除上方/底部待使用外卖红包浮条、超级吃货卡与免单卡推广。
+response if ${url} ~= /^https:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery\/[0-9.]+\/?(?:\?|$)/i then response.json.jq("if type == \"object\" and (.data.resultObj? | type) == \"object\" then .data.resultObj |= (.downUnifiedResults = [] | .upUnifiedResults = [] | .rightSendDTOS = [] | .consumeRightSendDTOS = [] | .timeOutFreeOrderRightSendDTOS = [] | .floatRoadPluginResult = {} | del(.timeOutFreeOrderResponse) | if (.extInfo? | type) == \"object\" then .extInfo |= (.TOTAL_COUNT = \"0\" | .CAN_USE_COUNT = \"0\" | .TOTAL_AMOUNT = \"0\" | .TOTAL_AMOUNT_YUAN = \"0\" | .CAN_USE_TOTAL_AMOUNT = \"0\" | .CAN_USE_TOTAL_AMOUNT_YUAN = \"0\") else . end) else . end")
+
+[Script]
+# 闪购首页流与我的淘宝（含 SSE 流式响应和大体积 JSON）
+http-response ^https:\/\/(?:waimai-guide\.ele\.me\/gw\/mtop\.alsc\.eleme\.miniapp\.(?:collection\.)?homepagev[13]|trade-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.reborn\.mclaren(?:\.stream)?|guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend)\/[0-9.]+\/?(?:\?|$) script-path=https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/scripts/taobao-home.js, requires-body=true, max-size=2097152, tag=淘宝闪购与我的精简
 
 [MitM]
-hostname = guide-acs.m.taobao.com
+hostname = guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me
