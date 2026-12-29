@@ -1,19 +1,22 @@
-#!name = 心悦俱乐部去开屏广告
-#!desc = 去除心悦俱乐部开屏广告及开屏预加载广告
+#!name = 心悦俱乐部去广告与界面精简
+#!desc = 去除心悦俱乐部开屏广告、首页弹窗、首页轮播/精选内容/俱乐部，精简游戏页仅保留搜索框和热门游戏，并修复 MitM 下活动页跨域预检登录问题。自动加载配套脚本，需开启 MitM 与脚本功能。
 #!author = Antigravity
 #!openUrl = https://xinyue.qq.com
 #!homepage = https://github.com/majiko1228/loon-rules
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/32/9a/26/329a2676-ed12-5b2c-ff5a-2565dd9c64bc/AppIcon-1x_U007emarketing-0-6-0-sRGB-85-220-0.png/120x120bb.png
 #!tag = 我的维护
-#!date = 2026-12-25
+#!date = 2026-12-29
 
 [Rule]
 AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xinyue.qq.com)), REJECT
 DOMAIN, sdkreport.e.qq.com, REJECT
 
-[Rewrite]
-# 拦截心悦俱乐部开屏广告与预加载列表（Protobuf 空响应）
-^https:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/GetIndexPopFlash(\?.*)?$ reject-200
+[Script]
+# 修复 MitM 下活动页访问 bgw.xinyue.qq.com 的跨域预检，避免空体 gzip 导致 WebView 登录接口失败
+http-request ^https:\/\/bgw\.xinyue\.qq\.com\/ script-path=https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/scripts/xinyue-adblock.js, tag=心悦跨域预检修复
+
+# 清理开屏、首页弹窗、广告开关、首页推广与游戏页多余模块（Protobuf）
+http-response ^https:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/(?:GetIndexPopFlash|GetCommonConfig|IndexPage|GetGameCenterCardList)(?:\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/majiko1228/loon-rules@main/scripts/xinyue-adblock.js, requires-body=true, binary-body-mode=true, max-size=2097152, tag=心悦去广告与界面精简
 
 [MitM]
 hostname = bgw.xinyue.qq.com
